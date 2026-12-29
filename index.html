@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rajarajan S, Mechatronics Engineer and Automation Lead</title>
+  <meta name="description" content="Rajarajan S is a mechatronics engineer and automation lead in Chennai with 15 years in test automation, microservices, cloud and Kubernetes, and a maker at heart.">
+  <meta name="theme-color" content="#eaf4f1">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sivarajarajan.github.io/">
+  <meta property="og:title" content="Rajarajan S, Mechatronics Engineer and Automation Lead">
+  <meta property="og:description" content="15 years in automation, microservices and cloud, leading teams that ship. Maker of things with Arduino and Raspberry Pi.">
+  <meta property="og:image" content="https://sivarajarajan.github.io/profile.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+
+  <script>
+    // Apply the saved or system theme before first paint
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { }
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  </svg>
+
+  <nav class="bar" id="bar" aria-label="Main">
+    <a class="brand" href="#home">Raja</a>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="round" id="theme" type="button" aria-label="Switch to dark theme"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="round" id="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </nav>
+
+  <!-- One shared field of dots; each section asks for a scene via data-scene -->
+  <canvas id="dots" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <section class="hero" id="home" data-scene="gear">
+      <div class="viz"><img src="profile.jpg" alt="Portrait of Rajarajan" width="280" height="280"></div>
+      <div class="intro">
+        <p class="role">Mechatronics Engineer and Automation Lead</p>
+        <p class="body"><span class="num">15</span> years automating everything from Android phones and set-top boxes to cloud microservices, and <span class="num">7</span> years leading the teams <span class="keep">that ship them.</span></p>
+        <p class="acts">
+          <a class="btn solid" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
+          <a class="btn" href="https://github.com/sivarajarajan" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+      <h1 aria-label="Rajarajan"><span aria-hidden="true" style="--i:0">R</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">j</span><span aria-hidden="true" style="--i:3">a</span><span aria-hidden="true" style="--i:4">r</span><span aria-hidden="true" style="--i:5">a</span><span aria-hidden="true" style="--i:6">j</span><span aria-hidden="true" style="--i:7">a</span><span aria-hidden="true" style="--i:8">n</span></h1>
+    </section>
+
+    <section class="about" id="about" data-scene="wave">
+      <h2 class="sr">About me</h2>
+      <p class="statement">I’m a mechatronics engineer who turned automation into a career. I build Python frameworks for web, mobile and cloud API testing, develop microservices, and ship them with Docker and Kubernetes, while leading Agile teams of five to seven engineers. Off the clock, I wire up Arduino and Raspberry Pi boards to automate my home.</p>
+      <p class="place">Based in Chennai, Tamil Nadu, India</p>
+    </section>
+
+    <section class="skills" id="skills" data-scene="grid">
+      <h2 class="big">Skills</h2>
+      <div class="bento">
+        <div class="card c-auto">
+          <h3>Test automation</h3>
+          <ul><li>Python</li><li>PyTest</li><li>Requests</li><li>Selenium WebDriver</li><li>Appium</li><li>SeeTest</li><li>Witbe</li><li>Locust</li></ul>
+        </div>
+        <div class="card c-cloud">
+          <h3>Cloud and containers</h3>
+          <ul><li>AWS</li><li>Kubernetes</li><li>Docker</li><li>Ansible</li></ul>
+        </div>
+        <div class="card c-dev">
+          <h3>Development</h3>
+          <ul><li>Microservices</li><li>Flask</li><li>REST APIs</li><li>Embedded C</li></ul>
+        </div>
+        <div class="card c-maker">
+          <h3>Maker and IoT</h3>
+          <ul><li>Arduino</li><li>Raspberry Pi</li><li>ESP32</li><li>LoRa</li><li>Home automation</li><li>IoT</li><li>CAD</li></ul>
+        </div>
+        <div class="card c-ci">
+          <h3>CI/CD and tools</h3>
+          <ul><li>Jenkins</li><li>ElectricFlow</li><li>GitHub</li><li>JIRA</li><li>Confluence</li></ul>
+        </div>
+        <div class="card c-team">
+          <h3>Leadership and delivery</h3>
+          <ul><li>Team leadership</li><li>Mentoring</li><li>Agile</li><li>Scrum</li><li>Test strategy</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="sr" id="work-title">Work experience</h2>
+
+      <!-- Dates below were inferred from the 2021 profile; edit them if they differ -->
+      <article class="chapter" data-scene="orbit">
+        <div class="viz" aria-hidden="true"></div>
+        <div class="copy">
+          <header>
+            <h3 class="giant">Viasat</h3>
+            <p class="role">Engineering Lead</p>
+            <p class="meta">Viasat India, Chennai, 2021 to present</p>
+            <p class="lead">Five years building and testing software for satellite connectivity.</p>
+          </header>
+          <ul class="facts">
+            <li>Develop microservices and deploy them on Docker and Kubernetes in the cloud.</li>
+            <li>Lead an Agile team of five to seven engineers through planning, reviews and delivery.</li>
+            <li>Build Python automation that keeps releases fast and reliable.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter" data-scene="stream">
+        <div class="viz" aria-hidden="true"></div>
+        <div class="copy">
+          <header>
+            <h3 class="giant">HCL</h3>
+            <p class="role">Senior Technical Lead</p>
+            <p class="meta">HCL Technologies, Feb 2018 to 2021</p>
+            <p class="lead">Load-tested a containerized platform that streams live, on-demand and 4K video.</p>
+          </header>
+          <ul class="facts">
+            <li>Wrote Locust load tests for every component of a containerized encoder and packager platform to find its optimum size.</li>
+            <li>Built dockerized functional tests and plugged them into the CI/CD pipeline.</li>
+            <li>Developed cloud APIs in Flask and deployed mock microservices on Kubernetes, with deployments automated using Ansible.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter" data-scene="cloud">
+        <div class="viz" aria-hidden="true"></div>
+        <div class="copy">
+          <header>
+            <h3 class="giant">L&amp;T</h3>
+            <p class="role">Lead Engineer</p>
+            <p class="meta">L&amp;T Technology Services, Oct 2016 to Jan 2018</p>
+            <p class="lead">Automated the APIs behind a cloud DVR.</p>
+          </header>
+          <ul class="facts">
+            <li>Built frameworks and scripts for smoke, regression and long-run testing of cloud set-top box APIs on-premise and on AWS.</li>
+            <li>Scheduled continuous automation runs with ElectricFlow Commander.</li>
+            <li>Set up test beds to cover many device combinations at scale.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter" data-scene="browser">
+        <div class="viz" aria-hidden="true"></div>
+        <div class="copy">
+          <header>
+            <h3 class="giant">Hexaware</h3>
+            <p class="role">Software Engineer</p>
+            <p class="meta">Hexaware Technologies, Jun 2014 to Sep 2016</p>
+            <p class="lead">Brought web and mobile automation to new clients.</p>
+          </header>
+          <ul class="facts">
+            <li>Evaluated mobile automation tools for the Mobile Center of Excellence and wired the chosen framework into Jenkins.</li>
+            <li>Designed a data-driven Python framework for an iPad app, sharply cutting regression turnaround time.</li>
+            <li>Led a team of three automating a leasing company’s web applications with Selenium.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="chapter" data-scene="phone">
+        <div class="viz" aria-hidden="true"></div>
+        <div class="copy">
+          <header>
+            <h3 class="giant">Wipro</h3>
+            <p class="role">Project Engineer</p>
+            <p class="meta">Wipro Technologies, Aug 2011 to Jun 2014</p>
+            <p class="lead">Started out testing Android phones and tablets on Intel chips.</p>
+          </header>
+          <ul class="facts">
+            <li>Built a Python framework that downloads firmware, flashes the phone, runs acceptance tests and emails the report, all hands-free.</li>
+            <li>Automated remote set-top box testing for Xfinity TV with Witbe robots.</li>
+            <li>Tested telephony, messaging, camera and more on dual-SIM Android devices.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="projects" id="projects" data-scene="chip">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <h2 class="big">Projects</h2>
+        <p class="lead">Eight delivery projects across media, mobile and the web, plus a workbench at home.</p>
+        <ul class="rows">
+          <li>
+            <details>
+              <summary><span class="when">Maker</span><span class="what">Home automation</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>A personal interest: solving day-to-day problems at home with Arduino, Raspberry Pi, sensors and a little Python and Embedded C.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">2.5 years</span><span class="what">NextGen encoder automation</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>An end-to-end containerized platform that serves live, VOD and DVR content as adaptive bitrate streams to set-top boxes, with per-client encryption and 4K packaging. Load-tested every component with Locust and added dockerized functional tests to CI/CD.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">2 years</span><span class="what">Cloud DVR automation</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Web APIs for a cloud-based set-top box supporting live TV, VOD, DVR, pause and resume, bookmarks and catch-up across TV, web and mobile. Built the test framework and scheduled runs with ElectricFlow Commander. Team of 8.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">8 months</span><span class="what">NOLS web automation</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Automated a leasing organization’s inter-linked web applications with Selenium and Python, built custom reports, and triaged overnight runs. Managed a team of 3.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">11 months</span><span class="what">FIDS mobile</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>A data-driven Python framework with SeeTest for an auditing firm’s offline-capable iPad app, significantly reducing regression turnaround.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">2 months</span><span class="what">Mobile Center of Excellence</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Compared mobile automation tools, ran proofs of concept, built a utility that detects element property changes between app releases, and set up Jenkins for continuous testing.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">8 months</span><span class="what">Xfinity TV</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Remote automation of US-based set-top boxes with Witbe robots and Python, covering VOD, recording, live TV and billing validation.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">14 months</span><span class="what">Intel mobile</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>End-to-end testing of single and dual SIM Android phones on Intel processors, from ICS to Jelly Bean, with a hands-free flash-and-test framework in Python.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when">8 months</span><span class="what">Vizio tablet</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Acceptance, regression, stability and exploratory testing of a customized Android tablet running on Intel.</p>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="education" id="education" data-scene="grid">
+      <h2 class="big">Education</h2>
+      <div class="edu">
+        <div class="card wide">
+          <h3>B.E. in Mechatronics</h3>
+          <p>Kongu Engineering College, Perundurai, Erode.</p>
+          <p class="meta">Graduated 2011, 8.71 CGPA</p>
+        </div>
+        <div class="card">
+          <h3>Higher secondary</h3>
+          <p>Adharsh Vidhyalaya, Erode.</p>
+          <p class="meta">2007, 86.75%</p>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul class="list">
+            <li>AWS Certified Solutions Architect, Associate</li>
+            <li>ISTQB Certified Tester, Foundation Level</li>
+            <li>ISTQB Agile Tester</li>
+            <li>SeeTest Automation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-scene="signal">
+      <div class="viz" aria-hidden="true"></div>
+      <div class="copy">
+        <h2 class="giant">Let’s talk</h2>
+        <p class="lead">Always happy to talk about automation, cloud, teams, or the next thing worth wiring up.</p>
+        <ul class="ways">
+          <li><span>Email</span><a href="mailto:srajarajan1989@gmail.com">srajarajan1989<wbr>@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+919943958558">+91 99439 58558</a></li>
+          <li><span>GitHub</span><a href="https://github.com/sivarajarajan" target="_blank" rel="noopener">sivarajarajan</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">© <span id="year">2026</span> Rajarajan S</footer>
+
+  <script src="dots.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+
+</html>
