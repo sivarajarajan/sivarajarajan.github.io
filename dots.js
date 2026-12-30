@@ -8,9 +8,9 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TAU = Math.PI * 2;
 
-  var W = 0, H = 0, dpr = 1, N = 0;
+  var W = 0, H = 0, dpr = 1, N = 0, BASE = 0;
   var dots = [];
-  var color = '13, 148, 136';
+  var color = '13, 148, 136', rgb = [13, 148, 136];
   var pointer = { x: -1e4, y: -1e4 };
   var sections = [].slice.call(document.querySelectorAll('[data-scene]'));
 
@@ -71,16 +71,6 @@
   }
   var chipPath = makePath(chipLines);
 
-  // Gear outline: 12 trapezoid teeth between a root and a tip radius
-  var gearPts = [], teeth = 12, rootR = .84, tipR = .97;
-  for (var g = 0; g < teeth; g++) {
-    var a0 = g / teeth * TAU, step = TAU / teeth;
-    [[rootR, 0], [rootR, .2], [tipR, .32], [tipR, .68], [rootR, .8]].forEach(function (q) {
-      var a = a0 + q[1] * step; gearPts.push([q[0] * Math.cos(a), q[0] * Math.sin(a)]);
-    });
-  }
-  gearPts.push(gearPts[0]);
-  var gearPath = makePath([gearPts]);
 
   // Ray-cast from the centre to the edge of a cloud made of overlapping circles
   var blobs = [[-.42, .1, .32], [0, -.12, .42], [.42, .08, .3], [-.15, .2, .3], [.2, .2, .3]];
@@ -95,17 +85,51 @@
   }
   var cloudCache = {};
 
+  // Portrait: sample the hero photo into a grid of dots, each tinted with the
+  // photo's own color. The bright, bluish backdrop is masked out.
+  var portrait = null, portraitImg = null;
+  function buildPortrait() {
+    if (!portraitImg || !portraitImg.naturalWidth || !N) return;
+    var G = W < 700 ? 72 : 104, off = document.createElement('canvas');
+    off.width = off.height = G;
+    var c = off.getContext('2d', { willReadFrequently: true });
+    var iw = portraitImg.naturalWidth, ih = portraitImg.naturalHeight, side = Math.min(iw, ih);
+    c.drawImage(portraitImg, (iw - side) / 2, (ih - side) / 2, side, side, 0, 0, G, G);
+    var px = c.getImageData(0, 0, G, G).data, x, y;
+    var dark = document.documentElement.classList.contains('dark'), pts = [];
+    for (y = 0; y < G; y++) for (x = 0; x < G; x++) {
+      var k = (y * G + x) * 4, R = px[k], Gr = px[k + 1], B = px[k + 2];
+      var l = (R * .299 + Gr * .587 + B * .114) / 255;
+      if (l > .55 && B >= R - 12) continue;
+      var nx = (x + .5) / G * 2 - 1, ny = (y + .5) / G * 2 - 1, r = Math.hypot(nx, ny);
+      if (r > 1) continue;
+      // Lift the shadows on the dark theme so black clothing stays visible
+      if (dark) { R = R * .85 + 32; Gr = Gr * .85 + 32; B = B * .85 + 32; }
+      var edge = 1 - Math.pow(r, 10);
+      pts.push([nx, ny, edge, Math.round(R), Math.round(Gr), Math.round(B)]);
+    }
+    if (pts.length > N) pts.length = N;
+    portrait = pts;
+  }
+  var heroImg = document.querySelector('.hero .viz img');
+  if (heroImg) {
+    portraitImg = new Image();
+    portraitImg.onload = buildPortrait;
+    portraitImg.src = heroImg.currentSrc || heroImg.src;
+  }
+
   // Each scene maps (dot index, count, time) to [x, y, alpha] in a -1..1 box.
   // "fill" scenes stretch across the viewport width instead of keeping a square.
   var scenes = {
-    gear: function (i, n, t) {
-      var u = i / n, spin = t * .12;
-      if (u < .72) {
-        var g = gearPath(u / .72), c = Math.cos(spin), s = Math.sin(spin);
-        return [g[0] * c - g[1] * s, g[0] * s + g[1] * c, .85];
+    portrait: function (i, n, t) {
+      if (portrait && i < portrait.length) {
+        var p = portrait[i], shimmer = .92 + .08 * Math.sin(t * 1.6 + rand(i) * TAU);
+        return [p[0], p[1], p[2] * shimmer, W < 700 ? .85 : .72, p];
       }
-      var b = ((u - .72) / .28) * TAU - spin * 1.6;
-      return [.7 * Math.cos(b), .7 * Math.sin(b), .45];
+      if (portrait) return [rand(i) * 2 - 1, rand(i + 5) * 2 - 1, 0, .5];
+      // Until the photo loads, hold a faint disc
+      var s = sunflower(i, n);
+      return [s[0], s[1], .15, .5];
     },
     wave: { fill: true, fn: function (i, n, t) {
       var cols = 46, rows = Math.ceil(n / cols), c = i % cols, r = Math.floor(i / cols);
@@ -184,15 +208,19 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
-    var want = W < 700 ? 360 : 640;
+    var want = W < 700 ? 2600 : 5400;
+    BASE = W < 700 ? 650 : 1150;
     if (want !== N) {
       N = want; dots = [];
-      for (var i = 0; i < N; i++) dots.push({ x: rand(i) * W, y: rand(i + 1) * H, a: 0, k: .05 + rand(i + 2) * .06 });
+      for (var i = 0; i < N; i++) dots.push({ x: rand(i) * W, y: rand(i + 1) * H, a: 0, r: 1, m: 0, c: null, k: .05 + rand(i + 2) * .06 });
     }
+    buildPortrait();
   }
 
   function readColor() {
     color = getComputedStyle(document.documentElement).getPropertyValue('--dot').trim() || color;
+    rgb = color.split(',').map(Number);
+    buildPortrait();
   }
 
   // The active section is the one nearest the middle of the viewport
@@ -213,6 +241,8 @@
     var sec = activeSection();
     var scene = sec && scenes[sec.dataset.scene];
     var fn = scene && (scene.fn || scene), fill = scene && scene.fill;
+    // Only the portrait uses the full dot pool; other scenes use the base count
+    var n = scene === scenes.portrait ? N : BASE;
     var box = null;
     if (sec) {
       var viz = sec.querySelector('.viz');
@@ -225,9 +255,9 @@
     var size = W < 700 ? 1.5 : 1.8;
 
     for (var i = 0; i < N; i++) {
-      var d = dots[i], tx = d.x, ty = d.y, ta = 0;
-      if (fn && box) {
-        var v = fn(i, N, t);
+      var d = dots[i], tx = d.x, ty = d.y, ta = 0, tr = 1, tm = 0;
+      if (fn && box && i < n) {
+        var v = fn(i, n, t);
         if (fill) {
           tx = W / 2 + v[0] * W / 2;
           ty = box.top + box.height / 2 + v[1] * Math.min(box.height, H) / 2;
@@ -237,9 +267,11 @@
           ty = box.top + box.height / 2 + v[1] * s;
         }
         ta = v[2];
+        if (v[3]) tr = v[3];
+        if (v[4]) { d.c = v[4]; tm = 1; }
       }
       var k = reduced ? 1 : d.k;
-      d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; d.a += (ta - d.a) * k;
+      d.x += (tx - d.x) * k; d.y += (ty - d.y) * k; d.a += (ta - d.a) * k; d.r += (tr - d.r) * k; d.m += (tm - d.m) * k;
 
       // Nudge dots away from the pointer
       var dx = d.x - pointer.x, dy = d.y - pointer.y, dist = dx * dx + dy * dy;
@@ -247,8 +279,14 @@
       if (dist < 6400 && !reduced) { var push = (1 - Math.sqrt(dist) / 80) * 14; var m = Math.sqrt(dist) || 1; px += dx / m * push; py += dy / m * push; }
 
       if (d.a < .02) continue;
-      ctx.fillStyle = 'rgba(' + color + ',' + d.a.toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(px, py, size, 0, TAU); ctx.fill();
+      if (d.c && d.m > .01) {
+        // Blend from the theme color to this dot's photo color
+        var m2 = d.m;
+        ctx.fillStyle = 'rgba(' + Math.round(rgb[0] + (d.c[3] - rgb[0]) * m2) + ',' + Math.round(rgb[1] + (d.c[4] - rgb[1]) * m2) + ',' + Math.round(rgb[2] + (d.c[5] - rgb[2]) * m2) + ',' + d.a.toFixed(3) + ')';
+      } else {
+        ctx.fillStyle = 'rgba(' + color + ',' + d.a.toFixed(3) + ')';
+      }
+      ctx.beginPath(); ctx.arc(px, py, size * d.r, 0, TAU); ctx.fill();
     }
     requestAnimationFrame(frame);
   }
