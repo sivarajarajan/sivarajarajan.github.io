@@ -81,7 +81,6 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; }
   font: 700 1.25rem var(--display); text-decoration: none; margin-right: auto;
   letter-spacing: -.02em;
 }
-.brand::after { content: "."; color: var(--accent); }
 #menu { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 #menu a {
   display: block; padding: 8px 14px; border-radius: 999px;
